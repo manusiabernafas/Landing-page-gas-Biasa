@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Nexus Studio — Modern Bento Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-indigo: #4F46E5;
+      --accent-indigo-soft: #EEF2FF;
+      --accent-emerald: #10B981;
+      --border-subtle: #E2E8F0;
+      --radius-xl: 24px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Floating Glass Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 12px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent-indigo);
+      border-radius: 50%;
+    }
+
+    .nav-cta {
+      background: var(--text-primary);
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-indigo);
+      transform: translateY(-1px);
+    }
+
+    /* Modern Bento Grid System */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.03);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+      border-color: #CBD5E1;
+    }
+
+    /* Card 1: Hero Utama (Span 8) */
+    .hero-card {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-card p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-indigo);
+      color: #FFF;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+    }
+
+    /* Card 2: Highlight Metric / Dark Card (Span 4) */
+    .metric-card {
+      grid-column: span 4;
+      background: var(--text-primary);
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: none;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin: 12px 0;
+      background: linear-gradient(90deg, #FFFFFF, #93C5FD);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Row 2: 3 Feature Cards (Span 4 each) */
+    .feature-card {
+      grid-column: span 4;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Row 3: Form Kontak Modern (Span 12) */
+    .contact-card {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #FFF;
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    #statusAlert {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      .hero-card, .metric-card, .feature-card {
+        grid-column: span 12;
+      }
+      .contact-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Navbar -->
+    <nav>
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>NexusStudio</span>
+      </div>
+      <a href="#kontak" class="nav-cta">Mulai Proyek</a>
+    </nav>
+
+    <!-- Modern Bento Grid -->
+    <main class="bento-grid">
+      
+      <!-- Hero Card -->
+      <section class="bento-card hero-card">
+        <div>
+          <span class="pill-badge">&#9889; Solusi Digital Modern</span>
+          <h1>Bangun Produk Digital Lebih Cepat &amp; Terukur</h1>
+          <p>
+            Tata letak Bento Grid bersih dengan estetika SaaS modern. Ringan, responsif di semua perangkat, dan terintegrasi langsung dengan ekosistem Google Workspace.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a href="#kontak" class="btn-primary">Konsultasi Gratis &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Dark Metric Card -->
+      <aside class="bento-card metric-card">
+        <div>
+          <div class="metric-label">Kecepatan Muat</div>
+          <div class="metric-value">99.8%</div>
+          <p style="font-size: 0.85rem; color: #94A3B8;">
+            Tanpa library berat. Dioptimalkan khusus untuk Google Apps Script Web App.
+          </p>
+        </div>
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span>Sistem Aktif &amp; Siap Pakai</span>
+        </div>
+      </aside>
+
+      <!-- 3 Feature Cards -->
+      <article class="bento-card feature-card">
+        <div class="icon-box">01</div>
+        <h3>Clean Bento UI</h3>
+        <p>Komposisi kartu membulat (rounded) dengan bayangan halus yang sangat populer di website startup dan agensi modern.</p>
+      </article>
+
+      <article class="bento-card feature-card">
+        <div class="icon-box">02</div>
+        <h3>Responsif Penuh</h3>
+        <p>Struktur CSS Grid otomatis menyesuaikan tampilan dari layar desktop lebar hingga ponsel pintar tanpa pecah.</p>
+      </article>
+
+      <article class="bento-card feature-card">
+        <div class="icon-box">03</div>
+        <h3>Integrasi Sheets</h3>
+        <p>Data yang dikirim pengunjung langsung diproses backend Apps Script tanpa perlu menyewa server tambahan.</p>
+      </article>
+
+      <!-- Contact Section -->
+      <section id="kontak" class="bento-card contact-card">
+        <div class="contact-info">
+          <span class="pill-badge">Hubungi Kami</span>
+          <h2>Siap Memulai Kolaborasi?</h2>
+          <p>
+            Lengkapi formulir di samping. Pesan Anda akan langsung diteruskan ke server Google Apps Script kami dalam hitungan detik.
+          </p>
+        </div>
+
+        <form id="bentoForm" onsubmit="kirimForm(event)">
+          <div class="form-row">
+            <div>
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" placeholder="Nama Anda" required>
+            </div>
+            <div>
+              <label for="email">Email Aktif</label>
+              <input type="email" id="email" placeholder="email@perusahaan.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="layanan">Pilih Kategori</label>
+            <select id="layanan">
+              <option value="Web & App">Pengembangan Web &amp; App</option>
+              <option value="UI/UX Design">Desain UI/UX &amp; Branding</option>
+              <option value="Digital Marketing">Strategi Digital &amp; Iklan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pesan">Detail Kebutuhan</label>
+            <textarea id="pesan" rows="2" placeholder="Ceritakan singkat proyek Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" id="btnKirim" style="width: 100%;">Kirim Permintaan</button>
+          <div id="statusAlert"></div>
+        </form>
+      </section>
+
+    </main>
+
+    <footer>
+      &copy; 2026 NexusStudio &bull; Dibangun dengan Google Apps Script
+    </footer>
+  </div>
+
+  <script>
+    function kirimForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnKirim');
+      const alertBox = document.getElementById('statusAlert');
+      
+      btn.disabled = true;
+      btn.innerText = 'Memproses...';
+      alertBox.innerText = '';
+
+      const data = {
+        nama: document.getElementById('nama').value,
+        email: document.getElementById('email').value,
+        layanan: document.getElementById('layanan').value,
+        pesan: document.getElementById('pesan').value
+      };
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            alertBox.style.color = '#10B981';
+            alertBox.innerText = res.pesan;
+            document.getElementById('bentoForm').reset();
+            btn.disabled = false;
+            btn.innerText = 'Kirim Permintaan';
+          })
+          .withFailureHandler(function(err) {
+            alertBox.style.color = '#EF4444';
+            alertBox.innerText = 'Error: ' + err.message;
+            btn.disabled = false;
+            btn.innerText = 'Kirim Permintaan';
+          })
+          .simpanPesan(data);
+      } else {
+        setTimeout(() => {
+          alertBox.style.color = '#10B981';
+          alertBox.innerText = 'Pratinjau Lokal: Halo ' + data.nama + ', data siap dikirim ke Google Apps Script!';
+          document.getElementById('bentoForm').reset();
+          btn.disabled = false;
+          btn.innerText = 'Kirim Permintaan';
+        }, 400);
+      }
+    }
+  </script>
+</body>
+</html>
